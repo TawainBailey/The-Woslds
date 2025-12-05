@@ -1,0 +1,31 @@
+local function initAutoFarmTab(Window)
+    local AutoFarmTab = Window:InitTab({ Title = 'Auto Farm' })
+
+    AutoFarmTab:Section('Auto Farm Features')
+
+    AutoFarmTab:Toggle({
+        Title = 'Auto-Farm Mode',
+        Description = 'Enables automatic farming with multiple sub-features.',
+        Value = false,
+        Config = true,
+        CallBack = function(value)
+            print('Auto-farm mode:', value)
+            if value then
+                -- Insert your auto-farming code here
+                syde:Notify({
+                    Title = 'Auto-Farm Enabled',
+                    Content = 'Auto-farming is now active.',
+                    Duration = 5
+                })
+            else
+                syde:Notify({
+                    Title = 'Auto-Farm Disabled',
+                    Content = 'Auto-farming has been stopped.',
+                    Duration = 3
+                })
+            end
+        end,
+    })
+end
+
+return initAutoFarmTab
